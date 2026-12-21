@@ -16,7 +16,7 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-'/', (req, res) => { res.send('GummyChat is running!'); }
+app.get('/', (req, res) => { res.send('GummyChat is running!'); });
 app.post("/api/chat", async (req, res) => {
   const { message } = req.body ?? {};
 
