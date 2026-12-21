@@ -28,7 +28,7 @@ const allowedOrigins = (process.env.ALLOWED_ORIGINS || "")
 
 app.use(cors(allowedOrigins.length ? { origin: allowedOrigins } : undefined));
 app.use(express.json({ limit: "100kb" }));
-
+app.use(express.static('.'));
 // Health check (Render ke liye useful)
 app.get("/health", (_req, res) => res.json({ ok: true }));
 
